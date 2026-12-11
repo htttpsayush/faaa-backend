@@ -14,9 +14,14 @@ app = FastAPI(
 )
 
 # CORS Middleware configured from environment
+cors_origins = list(settings.cors_origins)
+for origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+    if origin not in cors_origins:
+        cors_origins.append(origin)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.cors_origins,
+    allow_origins=cors_origins,
     allow_origin_regex=r".*" if "*" in settings.cors_origins else None,
     allow_credentials=False,
     allow_methods=["*"],
