@@ -16,7 +16,8 @@ from app.services.workout_ai_service import workout_ai_service
 
 router = APIRouter(prefix="/workouts", tags=["Workouts"])
 
-@router.get("/", response_model=List[WorkoutResponse])
+@router.get("", response_model=List[WorkoutResponse])
+@router.get("/", response_model=List[WorkoutResponse], include_in_schema=False)
 def list_workouts(
     category: Optional[str] = None,
     current_user: User = Depends(get_current_user),
@@ -24,7 +25,8 @@ def list_workouts(
 ):
     return workout_service.list_workouts(db, current_user.id, category=category)
 
-@router.post("/", response_model=WorkoutResponse, status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=WorkoutResponse, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=WorkoutResponse, status_code=status.HTTP_201_CREATED, include_in_schema=False)
 def create_workout(
     workout_in: WorkoutCreate,
     current_user: User = Depends(get_current_user),
